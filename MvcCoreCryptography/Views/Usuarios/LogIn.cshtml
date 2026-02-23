@@ -1,0 +1,83 @@
+﻿@model MvcCoreCryptography.Models.Usuario
+
+@{
+    ViewData["Title"] = "LogIn";
+}
+
+<h1>LogIn</h1>
+
+@if (ViewData["MENSAJE"] != null)
+{
+    <div class="alert alert-info">
+        @ViewData["MENSAJE"]
+    </div>
+}
+
+@if (Model == null)
+{
+    <h4>Ingrese sus credenciales</h4>
+    <hr />
+    <div class="row">
+        <div class="col-md-4">
+            <form asp-action="LogIn" method="post">
+                <div class="form-group">
+                    <label for="email" class="control-label">Email</label>
+                    <input name="email" type="email" class="form-control" required />
+                </div>
+                <div class="form-group">
+                    <label for="password" class="control-label">Password</label>
+                    <input name="password" type="password" class="form-control" required />
+                </div>
+                <div class="form-group">
+                    <input type="submit" value="Iniciar Sesión" class="btn btn-primary" />
+                </div>
+            </form>
+        </div>
+    </div>
+}
+else
+{
+    <div class="alert alert-success">
+        <h4>Bienvenido/a!</h4>
+    </div>
+    
+    <h4>Datos del Usuario</h4>
+    <hr />
+    <dl class="row">
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.IdUsuario)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.IdUsuario)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.Nombre)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.Nombre)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.Email)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.Email)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.Imagen)
+        </dt>
+        <dd class="col-sm-10">
+            @if (!string.IsNullOrEmpty(Model.Imagen))
+            {
+                <img src="@Model.Imagen" alt="Imagen de usuario" style="max-width: 200px;" />
+            }
+            else
+            {
+                <text>Sin imagen</text>
+            }
+        </dd>
+    </dl>
+}
+
+<div>
+    <a asp-action="Index">Back to List</a>
+</div>
