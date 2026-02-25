@@ -27,7 +27,7 @@ namespace MvcCoreCryptography.Controllers
         {
             await this.repo.RegisterUserAsync(nombre, email, imagen, password);
             ViewData["MENSAJE"] = "Usuario en el sistema!!!";
-            return RedirectToAction("Index");
+            return RedirectToAction("LogIn");
         }
 
         public IActionResult LogIn()
